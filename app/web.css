@@ -1,0 +1,122 @@
+.webrooms{background:#202122;grid-template-columns:clamp(236px,21vw,306px) minmax(0,1fr);color:#f4f6f5}
+.webrooms .webside{position:sticky;top:0;height:100dvh;overflow:auto;gap:22px;padding:30px 22px 22px;background:#151617;border-right:1px solid #343535}
+.webside .weblogo,.mobweb,.webclock>div,.webside nav button,.webhost,.webside .liveweb button,.webside .liveweb h2{display:flex;align-items:center;gap:10px}
+.weblogo .wordmark{font-size:23px}
+.weblogo small{font-size:11px;letter-spacing:.08em;font-weight:650;color:#aeb8b3;border:1px solid #464949;padding:2px 5px;border-radius:4px}
+.webclock{border-block:1px solid #323334;padding:20px 2px;font-weight:480;font-size:14px;color:#b5b9bb}
+.webclock time{display:block;font-size:clamp(30px,3vw,43px);line-height:1.35;letter-spacing:-.04em;font-weight:560;color:white;font-variant-numeric:tabular-nums;margin:2px 0 7px}
+.webclock svg{width:16px;height:16px}
+.webclock .webstate{font-size:13px;gap:8px;color:#7bdeb0}
+.webstate i{width:8px;height:8px;border-radius:50%;background:#2ab881}
+.webclock .webstate.bad{color:#ff8f91}.webstate.bad i{background:#f86a69}
+.webhost{margin-top:10px}.webhost select{max-width:85%;border-color:#535353;background:#222;padding:5px}
+.webside nav{display:grid;gap:4px}
+.webside nav button,.webside .liveweb button{font-size:15px;padding:10px 12px;justify-content:start;gap:12px;border-radius:6px;color:#d4d6d5;font-weight:510;min-width:0}
+.webside nav button span{font-size:13px;color:#a8afad;margin-left:auto}
+.webside nav button:hover,.webside .liveweb button:hover{background:#242627}
+.webside nav button[aria-pressed=true]{color:#89ebc3;background:#143c30}
+.webside nav button[aria-pressed=true] span{color:inherit}
+.webside nav button b,.webside .liveweb button b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:500}
+.webside .liveweb{border:0;border-top:1px solid #343535;border-radius:0;padding:14px 0}
+.webside .liveweb h2{font-size:14px;color:#adb3b0;margin:0 8px 9px}
+.webside .liveweb h2 svg{color:#ff6068}
+.webside .liveweb button{width:100%;gap:7px;padding:8px;font-size:14px}
+.webside .liveweb button strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.webspacer{flex:1}
+.webrooms .roomlist{max-width:1240px;padding:clamp(24px,3.6vw,56px)}
+.webrooms .lobbytitle h1{font-size:30px;max-width:100%;overflow-wrap:anywhere}
+.webrooms .lobbytitle .smallbtn{font-size:15px;height:40px;padding:0 17px;background:#087754;border-color:#17825f;font-weight:600}
+.webrooms .lobbytitle .smallbtn:hover{background:#0e8961}
+.webrooms .lobbytitle>button:not(.smallbtn){font-size:14px;color:#d4dad7;padding:8px}
+.webrooms .roomtools{gap:10px;margin:23px 0 18px}
+.webrooms .roomtools .roomsearch,.webrooms.managing .roomsearch{height:40px;flex:1;min-width:150px;background:#191a1b;border-color:#404242;padding:0 11px}
+.webrooms .roomsearch svg{border:0;padding:0;width:18px;opacity:.7}
+.webrooms .roomsearch input{padding:0}
+.webrooms .roomtools .roomadjust.icon{display:none}
+.webrooms.rooms .roomtools>:is(select,.buttons,.newdir){display:flex;height:40px}
+.webrooms .roomtools .icon,.webrooms .roomtools .smallbtn,.webrooms .roomtools select{height:40px;background:#292b2c;border-color:#404243}
+.webrooms .roomtools .icon{width:42px}
+.webrooms.managing .roomtools select{flex:0 0 auto}
+.webrooms .roomtools button[aria-pressed=true]{background:#3d4341;color:#8bf2c4}
+.webrooms .roomcards article{box-shadow:0 2px 4px #0001;padding:17px 20px;border:1px solid #3c3e3f;background:#2b2d2e;border-radius:10px}
+.webrooms .roomcards article:hover{border-color:#555958}
+.webrooms .roomcards.list article:has(.webthumb){display:grid;align-items:center;grid-template-columns:clamp(166px,16vw,218px) minmax(0,1fr);column-gap:22px}
+.webrooms .roomcards.list article>.webthumb{display:block;grid-row:1/5;align-self:center;overflow:hidden;border-radius:6px;width:100%}
+.webrooms .roomcards.list article:has(.webthumb)>:not(.webthumb){grid-column:2}
+.webrooms .roomcards .row{gap:7px}
+.webrooms .roomcards article h3{font-size:19px;letter-spacing:-.025em}
+.webrooms .roomcards article .smallbtn{background:#252b29;color:#8decbe;border:1px solid #308766;padding:0 17px;font-size:15px}
+.webrooms .roomcards article .smallbtn:hover{background:#116548;color:#fff}
+.webrooms .roomcards .tools{opacity:1}
+.webrooms .roomcards article p{margin:8px 0;color:#bec2c1;font-size:14px}
+.webrooms .roomactions span{color:#adb2b1}
+.webrooms .roomactions .icon{color:#b4bcb9;width:33px;height:32px}
+.webrooms .roomactions .icon:hover{color:white;background:#454748}
+.webrooms .roomactions .icon[aria-pressed=true]{color:#63dbac}
+.webrooms .roomactions .icon:last-child:hover{color:#ff908b}
+.webrooms .roomlive{font-size:14px;padding:1px 0 7px}
+.webrooms .roomcards.grid{grid-template-columns:repeat(auto-fill,minmax(min(326px,100%),1fr))}
+.webrooms .roomcards.grid .previewbutton{overflow:hidden;border-radius:6px}
+.webrooms .roomcards.grid article .roomactions{gap:3px}
+.webrooms .roomcards.grid .tools{gap:0}
+.webrooms .roomcards.grid .tools .icon{width:29px}
+.webrooms .roomcards.grid article .roommeta{font-size:13px}
+.mobweb{display:none}
+.consolehead>button.webback:first-child{display:flex;align-items:center;color:#9feac8;font-weight:520;gap:7px;font-size:14px;letter-spacing:0;margin-right:5px;border-right:1px solid #3c3e3e;padding:6px 15px 6px 2px;border-radius:0;flex-shrink:0}
+.consolehead>button[title="Ubah nama acara"]{overflow:hidden;text-overflow:ellipsis;display:block;min-width:0;text-align:left}
+.outputs .livepreview .preview{aspect-ratio:16/9}
+@media(max-width:1050px){
+ .webrooms .roomlist{padding:23px}
+ .webrooms .webside{padding:24px 14px}
+ .webrooms .roomcards.list article:has(.webthumb){grid-template-columns:145px minmax(0,1fr);column-gap:16px;padding:14px}
+ .webrooms .roomcards article h3{font-size:17px}
+ .webrooms .roomcards article p{font-size:13px}
+ .webrooms .roomactions .icon{width:29px}
+ .webrooms .roomtools{gap:7px}
+ .webrooms .roomtools select{max-width:135px}
+}
+@media(max-width:760px){
+ .webrooms .webside{display:none}
+ .mobweb{display:flex;order:-2;padding:9px 14px;background:#151617;font-size:19px;border-bottom:1px solid #373939}
+ .mobweb .icon{background:none;border:0}
+ .webrooms .roomlist{padding:15px 14px 30px}
+ .webrooms .lobbytitle h1{font-size:23px}
+ .webrooms .lobbytitle>button:not(.smallbtn){font-size:13px;padding:0}
+ .webrooms .lobbytitle>button:not(.smallbtn) svg{display:none}
+ .webrooms .lobbytitle .smallbtn{padding:0 10px;font-size:14px;height:36px;gap:5px}
+ .webrooms .roomtools{margin:14px 0 10px;gap:7px}
+ .webrooms .roomtools .roomsearch,.webrooms.managing .roomsearch{flex-basis:100%}
+ .webrooms.rooms .crumbs{display:flex;margin-bottom:12px}
+ .webrooms .roomtools select{flex:1;max-width:none;min-width:75px;width:100px}
+ .webrooms .roomtools .smallbtn{padding:0 10px}
+ .webrooms .roomcards.list article:has(.webthumb){display:flex;align-items:stretch;padding:14px}
+ .webrooms .roomcards.list article>.webthumb{display:none}
+ .webrooms .roomcards article .smallbtn{padding:0 13px;height:33px}
+ .webrooms .roomactions .icon{width:30px;height:34px}
+ .webrooms .roomcards article h3{font-size:17px}
+ .webrooms .roomcards article{padding:14px}
+ .webrooms .roomactions .tools{gap:0}
+ .consolehead>button.webback:first-child{padding-right:8px;margin:0}
+ .consolehead>button.webback span{display:none}
+}
+@media(max-width:390px){
+ .webrooms .roomactions .icon{width:28px}
+ .webrooms .roomtools .icon{width:36px}
+ .webrooms .roomtools .smallbtn{font-size:13px}
+ .webrooms .roomtools .smallbtn svg{display:none}
+ .webrooms .roomcards article h3{font-size:16px}
+}
+.webrooms .roomcards .pname>span{font-size:2.1cqw;color:white}
+.webrooms .roomcards .pname .wordmark{font-size:2.4cqw;color:white}
+.webrooms .roomcards article:has(.webthumb){grid-template-rows:auto 1fr auto auto}
+.webrooms .roomcards .roomactions{grid-row:4}
+.webrooms .roomcards article:has(.webthumb) .roommeta{align-self:start}
+.webrooms .roomcards article:has(.webthumb) .roomlive{margin-top:-4px}
+.webrooms .roomtools button[aria-pressed=true]{background:#394841}
+.webrooms .roomcards .handle{display:none}
+.webrooms .roomcards article[draggable=true]{cursor:grab}
+.webrooms .roomcards article[draggable=true]:active{cursor:grabbing}
+.webrooms .roomlist .roomtools .roomsearch input{flex:1}
+.webrooms .webside .liveweb button b{margin:0}
+.webrooms .webside .liveweb button{justify-content:space-between}
+@media(max-width:760px){.webrooms .roomcards article:has(.webthumb) .roomlive{margin:1px 0}}

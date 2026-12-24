@@ -1,0 +1,30 @@
+<dialog id="sp-intro" aria-label="Stage Prompt" aria-describedby="sp-version sp-credit">
+  <div class="edge start" aria-hidden="true"></div>
+  <div class="edge finish" aria-hidden="true"></div>
+  <div class="sp-center">
+    <img id="sp-logo" src="__LOGO__" width="2172" height="724" alt="Stage Prompt" draggable="false" fetchpriority="high">
+    <div class="track" aria-hidden="true"><span></span></div>
+    <span id="sp-version" class="release">Versi __VERSION__</span>
+  </div>
+  <em id="sp-credit">@copyright anangtaufiqurrohman</em>
+</dialog>
+<script>
+;(()=>{
+ const splash=document.getElementById('sp-intro')
+ let timer
+ const hide=()=>{clearTimeout(timer);if(splash.open)splash.close()}
+ splash.addEventListener('click',hide)
+ splash.addEventListener('close',()=>clearTimeout(timer))
+ window.showStageIntro=(manual=false)=>{
+  if(!splash.showModal||splash.open)return
+  splash.showModal()
+  if(!manual)timer=setTimeout(hide,2400)
+ }
+ document.addEventListener('keydown',e=>{
+  if(!splash.open)return
+  e.stopImmediatePropagation()
+  if(['Enter',' ','Escape'].includes(e.key)){e.preventDefault();hide()}
+ },true)
+ if(!new URLSearchParams(location.search).has('view')&&!location.hash.startsWith('#room='))window.showStageIntro()
+})()
+</script>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+StagePrompt.html
+server/StagePrompt.html
+server/stageprompt.local
+*.exe
+*.log
+.env*
+*.p12
+*.jks
+rundown.json

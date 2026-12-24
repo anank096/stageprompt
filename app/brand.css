@@ -1,0 +1,38 @@
+/* Preserve the original mark. On dark surfaces only the navy lettering gets a white overlay. */
+.wordmark{position:relative;display:inline-block;width:8.1em;height:1.55em;max-width:100%;vertical-align:middle;overflow:hidden}
+.wordmark img{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;pointer-events:none}
+.wordmark img+img{filter:brightness(0) invert(1);clip-path:inset(0 41.1% 0 26.3%)}
+.weblogo .wordmark{width:min(212px,100%);height:auto;aspect-ratio:4.86}
+.mobweb .wordmark{width:min(52vw,176px);height:auto;aspect-ratio:4.86}
+.pname .wordmark{width:18cqw;height:3.7cqw}
+.stageTop .wordmark{width:16vw;height:3.25vw;max-width:25vh;max-height:5vh}
+.form>.wordmark,.askpage>.wordmark,.eventagenda>.wordmark{width:min(210px,66vw);height:auto;aspect-ratio:4.86}
+.signature .wordmark{opacity:1}
+#sp-intro{
+ position:fixed;inset:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+ color:#06101e;background:radial-gradient(ellipse at center,#fff 38%,#f1f4f8 108%);border:0;border-radius:0;
+ outline:none;box-shadow:none;overflow:hidden;font-family:Inter,Arial,sans-serif;user-select:none;color-scheme:light
+}
+#sp-intro::backdrop{background:#fff;backdrop-filter:none}
+#sp-intro[open]{display:grid;place-items:center}
+#sp-intro .edge{position:absolute;width:46vmin;height:57vmin;transform:skew(-13deg);background:linear-gradient(122deg,#020b18,#11243a);border-radius:9vmin;pointer-events:none}
+#sp-intro .edge:before,#sp-intro .edge:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1}
+#sp-intro .edge:before{box-shadow:0 0 0 1.6vmin #ff4914}
+#sp-intro .edge:after{border:1px solid #0a1b2e17;inset:-4.2vmin}
+#sp-intro .start{left:-29vmin;top:-39vmin}
+#sp-intro .finish{right:-29vmin;bottom:-39vmin}
+#sp-intro .sp-center{display:flex;flex-direction:column;align-items:center;position:relative;transform:translateY(-2.3vh)}
+#sp-logo{display:block;width:min(69vw,87vh,710px);height:auto;aspect-ratio:3;object-fit:contain}
+#sp-intro .track{width:clamp(126px,16vw,220px);height:3px;background:#e6ebf1;border-radius:6px;overflow:hidden;margin:1.5vh 0 18px}
+#sp-intro .track span{display:block;width:100%;height:100%;background:#fb4613;transform-origin:left;border-radius:inherit}
+#sp-intro[open] .track span{animation:sp-start 2.1s cubic-bezier(.28,.57,.37,1) both}
+#sp-intro .release{font-size:clamp(12px,1.45vw,16px);font-weight:560;letter-spacing:.06em;color:#405169;font-variant-numeric:tabular-nums}
+#sp-intro em{position:absolute;bottom:max(7.2vh,env(safe-area-inset-bottom));font-style:italic;font-weight:400;letter-spacing:.01em;font-size:clamp(13px,1.3vw,17px);color:#34445b}
+@keyframes sp-start{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+@media(orientation:portrait){
+ #sp-logo{width:86vw}
+ #sp-intro .track{margin-top:3vh}
+ #sp-intro em{bottom:15vh}
+}
+@media(prefers-reduced-motion:reduce){#sp-intro[open] .track span{animation:none}}
+html:has(#sp-intro[open]),body:has(#sp-intro[open]){overflow:hidden}

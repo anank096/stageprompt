@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict'
+import {initial,read,advance} from '../app/timer.js'
+import {newRoom,copyRoom,parseCSV,reconcile} from '../app/rooms.js'
+const room=newRoom('Panggung B',copyRoom({...initial,messages:[{text:'cue'}],outputs:[{id:'old',role:'stage',name:'stage B',size:65}]}))
+assert.notEqual(room.rid,'main')
+assert.notEqual(room.items[0].id,initial.items[0].id)
+assert.notEqual(room.outputs[0].id,'old')
+assert.equal(room.outputs[0].size,65)
+assert.equal(room.messages[0].text,'cue')
+assert.equal(room.start,null)
+const csv=parseCSV('Date: 2026-12-26\nTitle,Speaker,Duration,Start,Notes\r\n"Greetings, team",MC,01:25,09:00,"Line 1\nLine 2"\r\nPanel,Team,00:10:00,09:01:25,','Demo')
+assert.equal(csv.items[0].dur,85)
+assert.equal(csv.items[0].title,'Greetings, team')
+assert.equal(csv.items[1].dur,600)
+assert.equal(csv.items[0].notes,'Line 1\nLine 2')
+assert.equal(csv.eventTime,'09:00')
+assert.equal(csv.eventDate,'2026-12-26')
+assert.equal(parseCSV('Judul;Durasi;Pembicara\nUji;5;Tim','Tes').items[0].dur,300)
+assert.throws(()=>parseCSV('Judul;Durasi\nUji;0','x'))
+const x={...initial,rooms:[room]},y={...x,start:10000},z={...x,rooms:[{...room,start:20000}]}
+assert.equal(reconcile(x,y,z).rooms[0].start,20000)
+assert.equal(reconcile(x,y,z).start,10000)
+assert.equal(reconcile(x,y,{...x,start:30000}),null)
+assert.equal(reconcile(x,y,{...x,messages:[{text:'inbox'}]}).messages.length,1)
+const small={...initial,start:1000,items:[{...initial.items[0],dur:20,warn:6,urgent:2,yellowPulse:2,redPulse:1,endPulse:-1}]}
+assert.equal(read(small,15000).pulseClass,'pulse2')
+assert.equal(read(small,19000).pulseClass,'pulse1')
+assert.equal(read(small,21000).pulseClass,'flash')
+assert.equal(read({...small,overtime:'plus'},22000).time,'+00:01')
+assert.equal(read({...small,overtime:'hold'},22000).time,'00:00')
+console.log('Room creation, duplication, output IDs, CSV, simultaneous edit conflict resolution and alerts OK')
